@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Path Finder Maze — Smooth Slide</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>🧩 Path Finder Maze</h1>
+    <p id="info">Use arrow keys. One press → slide to the next stop. Watch the path light up!</p>
+  </header>
+
+  <main>
+    <div id="hud">
+      <div>Level: <span id="level">1</span></div>
+      <div>Moves: <span id="moves">0</span></div>
+      <div>Time: <span id="timer">0s</span></div>
+    </div>
+
+    <div id="maze-container">
+      <div id="maze"></div>
+    </div>
+
+    <div id="controls">
+      <button id="restart">🔄 Restart</button>
+      <button id="next">⏭ Next Level</button>
+      <button id="autosolve">🧭 Auto-solve</button>
+    </div>
+  </main>
+
+  <div id="winModal" class="modal hidden">
+    <div class="modal-card">
+      <h2>🎉 You Win!</h2>
+      <p>Level <span id="winLevel">1</span> completed in <span id="winMoves">0</span> moves.</p>
+      <button id="closeWin">Close</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

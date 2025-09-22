@@ -1,0 +1,162 @@
+:root{
+  --bg1: linear-gradient(135deg,#f8ffd7,#d0f0c0);
+  --wall:#2c3e50;
+  --path:#ecf0f1;
+  --player:#2ecc71;
+  --goal:#e74c3c;
+  --active:#7bd389; /* path highlight while sliding */
+  --bridge-color: var(--path);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: Inter, system-ui, Arial;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:12px;
+  background:var(--bg1);
+  color:#1b1b1b;
+  padding:18px;
+}
+
+/* Header */
+header{ text-align:center }
+h1{ margin:6px 0 0 0 }
+#info{ margin:6px 0 10px; color:#333 }
+
+/* HUD */
+#hud{
+  display:flex; gap:18px; margin-bottom:8px;
+  font-weight:600;
+}
+#maze-container{
+  background:rgba(0,0,0,0.06);
+  padding:10px;
+  border-radius:12px;
+  box-shadow:0 6px 22px rgba(0,0,0,0.12);
+}
+
+/* Maze grid */
+#maze{
+  display:grid;
+  background:var(--wall);
+  padding:4px;
+  border-radius:10px;
+  /* grid-template-columns/rows set by JS */
+}
+
+/* Cells */
+.cell{
+  width:44px; height:44px;
+  position:relative;
+  transition: background 180ms linear, transform 140ms linear;
+  display:flex; align-items:center; justify-content:center;
+  overflow:visible;
+}
+
+/* wall / path / goal / player */
+.wall { background: var(--wall); }
+.path { background: var(--path); }
+.goal { background: var(--goal); box-shadow: 0 0 12px rgba(231,76,60,0.35) }
+.player { background: var(--player); box-shadow: 0 6px 18px rgba(46,204,113,0.25);  }
+
+/* highlight path during slide */
+.path.active { background: var(--active); transition: background 120ms linear; }
+
+/* small bridge pseudo elements to visually connect adjacent paths.
+   JS will add classes: conn-up, conn-down, conn-left, conn-right on path cells
+*/
+.cell::after{
+  content:"";
+  position:absolute;
+  background:transparent;
+  pointer-events:none;
+}
+
+/* vertical bridge (extends upward) */
+.cell.conn-up::after{
+  background:var(--bridge-color);
+  width:60%;
+  height:22px;
+  left:50%;
+  transform:translateX(-50%);
+  top:-11px;
+ 
+  z-index: -1;
+}
+
+/* down */
+.cell.conn-down::after{
+  background:var(--bridge-color);
+  width:60%;
+  height:22px;
+  left:50%;
+  transform:translateX(-50%);
+  bottom:-11px;
+  
+  z-index: -1;
+}
+
+/* left bridge */
+.cell.conn-left::after{
+  background:var(--bridge-color);
+  height:60%;
+  width:22px;
+  top:50%;
+  transform:translateY(-50%);
+  left:-11px;
+  
+  z-index: -1;
+}
+
+/* right bridge */
+.cell.conn-right::after{
+  background:var(--bridge-color);
+  height:60%;
+  width:22px;
+  top:50%;
+  transform:translateY(-50%);
+  right:-11px;
+ 
+  z-index: -1;
+}
+
+/* When path neighbors both sides, make cell less rounded to feel continuous */
+
+
+/* Controls */
+#controls{ margin-top:12px }
+button{
+  background:#3498db; color:white; border:none;
+  padding:10px 14px; border-radius:9px; cursor:pointer;
+  font-weight:700; margin-right:8px;
+  box-shadow:0 6px 14px rgba(52,152,219,0.18);
+}
+button:hover{ transform:translateY(-2px) }
+button:active{ transform:translateY(0px) }
+
+/* Modal */
+.modal{
+  position:fixed; inset:0; display:flex; align-items:center; justify-content:center;
+  backdrop-filter: blur(4px); background: rgba(0,0,0,0.25);
+}
+.modal.hidden{ display:none }
+.modal-card{
+  background:white; padding:22px; border-radius:12px; text-align:center;
+  box-shadow:0 10px 30px rgba(0,0,0,0.25);
+}
+/* CSS part */
+.cell.path.active {
+  background-color: lightgreen; /* already visited */
+  transition: background 0.2s;
+}
+
+.cell.player {
+  background-color: darkorange; /* stone / current position */
+  border-radius: 50%;
+  transition: background 0.2s;
+}
+
